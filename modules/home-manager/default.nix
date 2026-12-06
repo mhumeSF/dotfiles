@@ -24,6 +24,7 @@ in {
     ./gh.nix
     ./podman-lima.nix
     ./container-credentials.nix
+    ./neovim.nix
   ];
 
   # Backwards compat; don't change this when you change package input. Leave it alone.
@@ -193,6 +194,7 @@ in {
 
   programs.fzf.enable = true;
   programs.fzf.enableZshIntegration = true;
+  programs.fzf.historyWidget.zsh.command = ""; # Atuin owns Ctrl-R.
 
   programs.eza.enable = true;
   programs.eza.icons = "auto";
