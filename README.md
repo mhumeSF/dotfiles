@@ -60,6 +60,29 @@ switch installs the 1Password app but can't click through its settings.
 - Only one host gets built regularly. Check the other without switching:
   `nix build --dry-run .#darwinConfigurations.<host>.system`.
 
+## Neovim configuration
+
+Lua configuration and `lazy-lock.json` live in `home/.config/nvim`. Home Manager
+links `~/.config/nvim` to that directory under `~/dotfiles`, so edits and Lazy
+plugin updates go directly into this repository. Lazy, Mason, and Treesitter
+continue to manage their own downloads under Neovim's data directory.
+
+Before the first switch, back up any existing configuration directory (including
+its Git history) so Home Manager can create the link:
+
+```sh
+mv ~/.config/nvim ~/.config/nvim.before-dotfiles
+nixswitch
+```
+
+Choose another backup name if that path already exists. Dadbod now stores saved
+queries in `~/.local/share/nvim/db_ui`; if the old configuration has a `db_ui`
+directory, copy its contents there separately. Keep database connections and
+saved queries out of this repository.
+
+To undo the trial, remove the `./neovim.nix` import from Home Manager, switch
+again, then restore the backup directory to `~/.config/nvim`.
+
 ## Helper checks
 
 Run `python3 -m unittest discover -s tests -v` for worktree and Docker config
