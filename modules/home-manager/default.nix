@@ -100,7 +100,6 @@ in {
 
     # 🤖🤖🤖
     unstable.claude-code
-      # unstable.codex   -- installed with npm
       # unstable.opencode -- installed with npm
     unstable.github-copilot-cli
   ];

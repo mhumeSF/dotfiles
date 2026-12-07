@@ -83,6 +83,7 @@
     casks = [
       "1password"
       "1password-cli"
+      "codex"
       "Discord"
       "divvy"
       "google-chrome"

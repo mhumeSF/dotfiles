@@ -54,6 +54,8 @@ switch installs the 1Password app but can't click through its settings.
 - Homebrew lists are authoritative (`cleanup = "zap"`): anything installed and
   not declared is uninstalled on the next switch, so a hand-installed package
   is temporary. `autoUpdate`/`upgrade` are off — run `brew upgrade` by hand.
+- Codex CLI is managed by the Homebrew `codex` cask and installed by
+  `nixswitch`. Update it with `brew update && brew upgrade --cask codex`.
 - `nix.enable = false`: Determinate owns `/etc/nix/nix.conf` and `nix.settings`
   does nothing. The hook is `/etc/nix/nix.custom.conf`.
 - Nothing garbage collects automatically; `nixclean` is manual.
