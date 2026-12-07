@@ -1,0 +1,40 @@
+name: Update flake.lock
+
+on:
+  schedule:
+    - cron: "0 10 * * *" # daily at 10:00 UTC
+  workflow_dispatch: # allow manual runs from the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Update flake.lock and open PR
+        id: update
+        uses: DeterminateSystems/update-flake-lock@main
+        with:
+          branch: update-flake-lock
+          pr-title: "chore(flake): update flake.lock"
+          pr-labels: |
+            dependencies
+            automated
+          # Use a PAT / GitHub App token if you have required status checks:
+          # PRs opened with the default GITHUB_TOKEN don't trigger other workflows.
+          # token: ${{ secrets.FLAKE_UPDATE_TOKEN }}
+
+      - name: Merge PR
+        if: steps.update.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.update.outputs.pull-request-number }}
+        # Auto-merge waits for required checks; if there are none the PR is
+        # already mergeable and --auto errors, so merge it directly instead.
+        run: gh pr merge --auto --squash "$PR" || gh pr merge --squash "$PR"
