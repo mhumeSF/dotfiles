@@ -1,4 +1,6 @@
 {
+  programs.gh.enable = true;
+
   programs.gh.settings.aliases = {
     rcl = "repo clone";
     rcr = "repo create";
