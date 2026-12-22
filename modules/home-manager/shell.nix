@@ -1,6 +1,7 @@
 { config, ... }:
 {
   home.sessionPath = [
+    "$HOME/.local/bin"
     "$HOME/go/bin"
     "$HOME/.cargo/bin"
     "/opt/homebrew/bin"
@@ -145,6 +146,11 @@
   };
 
   programs.zsh.initContent = ''
+    # macOS defaults to 256 open files. The shared ssh ControlMaster for the
+    # fleet jump host needs ~2.5 fds per tunnelled host, so Ansible runs over
+    # ~100 hosts exhaust it and later hosts fail to connect.
+    ulimit -n 10240 2>/dev/null
+
     # `op signin` is only needed when the 1Password desktop-app integration
     # is unavailable (e.g. over SSH). Locally, `op run`, op-ssh-sign and the
     # credential helper all authenticate via the app, so skip the prompt
