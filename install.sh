@@ -28,7 +28,7 @@ echo "=== Cloning dotfiles ==="
 [ -d "$HOME/dotfiles" ] || nix-shell -p git --run "git clone https://github.com/mhumeSF/dotfiles $HOME/dotfiles"
 
 echo "=== Applying nix-darwin configuration ==="
-sudo -i nix run --extra-experimental-features "nix-command flakes" nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake ~/dotfiles/#"$HOST"
+sudo -i nix run --extra-experimental-features "nix-command flakes" nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake ~/dotfiles/#"$HOST"
 
 echo "=== Installation complete! ==="
 echo "Restart your terminal to pick up the new shell environment."
